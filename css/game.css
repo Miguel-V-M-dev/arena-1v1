@@ -1,0 +1,62 @@
+/* css/game.css — HUD em primeira pessoa */
+.hud { pointer-events:none; overflow:hidden; touch-action:none; }
+.hud p { position:absolute; top:12px; left:25%; width:50%; text-align:center; font-size:.85rem; opacity:.85; text-shadow:0 1px 3px #000; }
+.hud #notice { top:38%; }
+.crosshair { position:absolute; left:50%; top:50%; width:8px; height:8px; border:2px solid var(--text); border-radius:50%; transform:translate(-50%,-50%); }
+.hud { --u:calc(min(1px, .28vh) * var(--control-scale, 1));
+  --l:max(12px, env(safe-area-inset-left)); --r:max(12px, env(safe-area-inset-right)); --b:max(10px, env(safe-area-inset-bottom)); }
+#joystick { display:none; position:absolute; left:calc(var(--l) + 12 * var(--u)); bottom:calc(var(--b) + 12 * var(--u));
+  width:calc(120 * var(--u)); height:calc(120 * var(--u)); border-radius:50%; border:2px solid var(--blue); box-shadow:0 0 14px #37c8f099, inset 0 0 18px #37c8f055; background:#141a3366; pointer-events:auto; touch-action:none; }
+#joystick span { position:absolute; inset:29%; border-radius:50%; background:#d8f6ffdd; box-shadow:0 0 12px var(--blue); }
+.ctl { --c:var(--blue); position:absolute; display:grid; place-items:center; width:calc(var(--d) * var(--u)); height:calc(var(--d) * var(--u));
+  min-width:40px; min-height:40px; padding:0; border:2px solid var(--c); border-radius:50%; background:#141a33aa; color:#fff; pointer-events:auto; touch-action:none;
+  box-shadow:0 0 12px var(--c), inset 0 0 14px var(--c); transition:transform .08s, background-color .08s, opacity .2s; }
+.ctl svg { width:52%; height:52%; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.ctl.pressed, .ctl:active { transform:scale(.88); background:var(--c); }
+.ctl.cooling { opacity:.4; }
+.ctl kbd { display:none; position:absolute; bottom:-4px; padding:0 4px; font:700 .65rem system-ui; background:#000c; border-radius:3px; pointer-events:none; }
+.dash { --d:62; right:calc(var(--r) + 136 * var(--u)); bottom:calc(var(--b) + 6 * var(--u)); }
+.ability { --d:58; --c:#a98bff; right:calc(var(--r) + 140 * var(--u)); bottom:calc(var(--b) + 88 * var(--u)); }
+.ultimate { --d:58; --c:#ffc83d; right:calc(var(--r) + 76 * var(--u)); bottom:calc(var(--b) + 140 * var(--u)); }
+.attack { --d:104; --c:var(--coral); right:calc(var(--r) + 20 * var(--u)); bottom:calc(var(--b) + 28 * var(--u)); }
+.info { --d:48; left:calc(50% - 24 * var(--u)); bottom:var(--b); }
+.pause { --d:48; right:var(--r); top:max(10px, env(safe-area-inset-top)); }
+/* Painel abaixo das placas do topo, sem cobrir vida, tempo, joystick ou botões. */
+#info { position:absolute; z-index:1; left:var(--l); top:calc(max(8px, env(safe-area-inset-top)) + 52px); width:min(300px, calc(41% - var(--l)));
+  max-height:calc(100% - var(--b) - 132 * var(--u) - 66px); overflow:auto; padding:4px 10px; font-size:.75rem; line-height:1.25;
+  background:#141a33ee; border:2px solid var(--blue); box-shadow:0 0 18px var(--blue); pointer-events:auto; touch-action:pan-y; }
+#info p { margin:0; }
+#info h2 { font-size:1rem; }
+#info p { position:static; width:auto; margin-top:4px; }
+.touch-hint { display:none; }
+@media (any-pointer:coarse) { #joystick, .touch-hint { display:block; } .mouse-hint { display:none; } }
+@media not all and (any-pointer:coarse) { .ctl kbd { display:block; } }
+/* HUD: placas no topo e recarga dos poderes */
+.hud p { top:62px; }
+.hud #notice { top:38%; }
+.plate { position:absolute; top:max(8px, env(safe-area-inset-top)); width:clamp(104px,22vw,180px); padding:4px 8px; font-size:.7rem; line-height:1.2;
+  background:linear-gradient(#2e343cdd,#15191fdd); border:1px solid #07090c; border-top:2px solid #b9803f; border-radius:3px; box-shadow:0 3px 8px #000a; white-space:nowrap; overflow:hidden; }
+.plate small { display:block; overflow:hidden; text-overflow:ellipsis; }
+.plate.me { left:var(--l); }
+.plate.me svg { width:14px; height:14px; vertical-align:-2px; margin-right:4px; fill:none; stroke:currentColor; stroke-width:2; }
+.plate.foe { right:calc(var(--r) + max(40px, 48 * var(--u)) + 6px); }
+.plate.clock { left:50%; transform:translateX(-50%); width:clamp(96px,18vw,160px); text-align:center; }
+.plate.clock b { font-size:1rem; }
+.bar { height:7px; margin:2px 0; background:#000a; }
+.bar i { display:block; height:100%; width:0; background:linear-gradient(#7df0a0,#25a35a); transition:width .2s; }
+.foe .bar i { background:linear-gradient(#ff9a8b,#d8412c); }
+#hud-arrow { display:inline-block; margin-right:4px; }
+#hud-arrow[hidden] { display:none; }
+#hud-net::before { content:"● "; color:#aab2bd; }
+#hud-net[data-state="online"]::before { color:#5fe08a; }
+#hud-net[data-state="reconnecting"]::before { color:#ffc83d; }
+.ctl.cooling { opacity:.85; }
+.ctl.cooling::after { content:""; position:absolute; inset:0; border-radius:50%; background:conic-gradient(#000c calc(var(--p) * 1turn), #0000 0); }
+.ctl .cd { position:absolute; z-index:1; font-size:1rem; text-shadow:0 1px 3px #000; pointer-events:none; }
+.ctl.cooling svg { opacity:.35; }
+.ctl.ultimate.ready { animation:ready 1.2s ease-in-out infinite alternate; }
+@keyframes ready { to { box-shadow:0 0 24px var(--c), inset 0 0 24px var(--c); } }
+.crosshair.focused { border-color:#b6ff5c; box-shadow:0 0 8px 2px #b6ff5c; }
+#streak { position:absolute; left:50%; top:calc(50% + 14px); width:56px; height:5px; transform:translateX(-50%); background:#000a; }
+#streak[hidden] { display:none; }
+#streak i { display:block; height:100%; width:0; background:linear-gradient(90deg,#5ce8ff,#b48cff); }

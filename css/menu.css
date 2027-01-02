@@ -1,0 +1,52 @@
+/* css/menu.css — menus metálicos */
+.side { align-items:flex-start; background:linear-gradient(95deg,#06090ee6 28%,#06090e88 48%,#06090e00 72%); }
+button, select { touch-action:manipulation; font:inherit; font-weight:700; color:var(--text); background:var(--panel); border:0; cursor:pointer; }
+button { min-height:44px; padding:8px 24px; border-left:4px solid var(--blue); text-align:left; }
+.side button { position:relative; overflow:hidden; flex-shrink:0; width:min(280px,60vw); min-height:40px; padding:6px 16px;
+  text-transform:uppercase; letter-spacing:.06em; border:1px solid #07090c; border-left:4px solid #b9803f; border-radius:3px;
+  background:repeating-linear-gradient(90deg,#ffffff0b 0 1px,#0000 1px 3px), linear-gradient(#575e68,#2e343c 48%,#1d2127 52%,#343a43);
+  box-shadow:inset 0 1px #ffffff55, inset 0 -2px #000a, 0 4px 10px #000a; text-shadow:0 1px 2px #000; transition:transform .12s, filter .12s; }
+.side button::after { content:""; position:absolute; inset:0; background:linear-gradient(110deg,#0000 40%,#ffffff30 50%,#0000 60%);
+  transform:translateX(-100%); transition:transform .45s; pointer-events:none; }
+.side button:focus-visible { transform:translateX(5px); filter:brightness(1.2); border-left-color:#ffbe5c; }
+.side button:active::after { transform:translateX(100%); }
+/* Efeito de passar o mouse só onde há mouse: no toque ele ficaria preso. */
+@media (hover:hover) {
+  .side button:hover { transform:translateX(5px); filter:brightness(1.2); border-left-color:#ffbe5c; }
+  .side button:hover::after { transform:translateX(100%); }
+}
+.side button:active { transform:translateX(5px) scale(.96); filter:brightness(.9); }
+.side button.primary, .side button[aria-selected="true"], .side button[aria-pressed="true"] {
+  background:repeating-linear-gradient(90deg,#ffffff0d 0 1px,#0000 1px 3px), linear-gradient(#b9733c,#7c4322 48%,#5d2f17 52%,#8a4c27);
+  border-left-color:#ffd08a; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline:2px solid var(--blue); outline-offset:-4px; }
+.logo { display:flex; align-items:center; gap:10px; font-family:'Saira Stencil One','Chakra Petch',sans-serif; font-weight:400;
+  font-size:clamp(1.8rem,11vh,4rem); text-transform:uppercase; filter:drop-shadow(0 3px 4px #000); }
+.logo span { background:linear-gradient(#fff,#aeb6bf 45%,#6b737d 55%,#d9dee4); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.logo b { font-weight:400; font-size:.7em; padding:0 8px; color:#140c06; background:repeating-linear-gradient(135deg,#e2a13c 0 12px,#c98426 12px 24px); border-radius:3px; }
+.menu-list { display:grid; gap:8px; width:min(280px,60vw); flex-shrink:0; }
+.side .menu-list button { width:100%; }
+@media (max-height:520px) {
+  .menu-list { grid-template-columns:1fr 1fr; width:min(370px,64vw); }
+  .side .menu-list button { font-size:.8rem; padding-inline:10px; }
+  .menu-list .primary { grid-column:1 / -1; }
+}
+.row { display:flex; flex-wrap:wrap; gap:8px; }
+.side .row button { width:auto; }
+.side .cards button { width:min(112px,17vw); min-height:80px; padding:6px; text-transform:none; letter-spacing:0; }
+.cards svg { display:block; width:30px; height:30px; margin-bottom:4px; fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; }
+.cards small { display:block; font-weight:500; }
+label { display:flex; align-items:center; justify-content:space-between; gap:16px; width:min(360px,75vw); min-height:36px; }
+input[type="range"] { width:50%; accent-color:#e2a13c; }
+select { padding:8px; }
+/* Abertura e fechamento das telas */
+.side.active { animation:screen-in .22s ease-out; }
+.side.active > * { animation:item-in .25s ease-out; }
+.side.closing { display:flex; pointer-events:none; animation:screen-out .18s ease-in forwards; }
+.side.closing * { pointer-events:none; }
+@keyframes screen-in { from { opacity:0; } }
+@keyframes screen-out { to { opacity:0; transform:translateX(-24px); } }
+@keyframes item-in { from { opacity:0; translate:-18px 0; } }
+@media (prefers-reduced-motion:reduce) { .side.active, .side.active > *, .side.closing, .ctl.ultimate.ready { animation-duration:.01ms; animation-iteration-count:1; } }
+#class-detail { max-width:min(360px,52vw); font-size:.85rem; }
+[data-screen="characters"].side { background:linear-gradient(95deg,#06090ee6 40%,#06090e00 68%); }

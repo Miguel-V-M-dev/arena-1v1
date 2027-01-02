@@ -1,0 +1,15 @@
+/* css/style.css — base, carregamento e aviso de orientação */
+:root { --night:#141a33; --text:#eef1ff; --blue:#37c8f0; --coral:#ff6b57; --panel:#232c52; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:100%; height:100%; overflow:hidden; background:var(--night); color:var(--text);
+  font-family:'Chakra Petch',system-ui,sans-serif; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; overscroll-behavior:none; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+#scene { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+.screen { position:fixed; inset:0; display:none; flex-direction:column; justify-content:center; justify-content:safe center; gap:clamp(8px,2.5vh,18px); overflow-y:auto;
+  padding:max(16px,env(safe-area-inset-top)) max(6vw,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left)); }
+.screen.active { display:flex; }
+h1 { font-size:clamp(2rem,11vh,4.5rem); line-height:1; }
+h2 { font-size:clamp(1.4rem,7vh,2.4rem); }
+[data-screen="loading"] { align-items:center; background:var(--night); }
+progress { width:min(420px,70vw); height:8px; accent-color:var(--blue); }
+#rotate { display:none; position:fixed; inset:0; z-index:10; align-items:center; justify-content:center; text-align:center; padding:32px; background:var(--night); font-size:1.4rem; }
+@media (orientation:portrait) and (pointer:coarse) { #rotate { display:flex; } }

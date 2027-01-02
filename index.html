@@ -1,0 +1,122 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#141a33">
+  <title>Arena 1v1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Saira+Stencil+One&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/game.css">
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <section class="screen active" data-screen="loading">
+    <h1>Arena 1v1</h1>
+    <progress id="progress" max="1" value="0"></progress>
+    <p id="loading-text" role="status">Carregando…</p>
+  </section>
+
+  <section class="screen side" data-screen="menu">
+    <h1 class="logo" aria-label="Arena 1v1"><span>Arena</span><b>1×1</b></h1>
+    <nav class="menu-list">
+      <button class="primary" data-go="lobby">Jogar</button>
+      <button data-go="characters">Personagens</button>
+      <button data-go="locker">Armário</button>
+      <button data-go="settings">Configurações</button>
+      <button data-go="credits">Créditos</button>
+      <button data-go="exit">Sair</button>
+    </nav>
+  </section>
+
+  <section class="screen side" data-screen="lobby">
+    <h2>Modo de jogo</h2>
+    <button class="primary" data-go="game">Duelo 1x1</button>
+    <p>Por enquanto você entra sozinho na arena: o adversário online ainda não existe.</p>
+    <button data-go="menu">Voltar</button>
+  </section>
+
+  <section class="screen side" data-screen="characters">
+    <h2>Classes</h2>
+    <div class="row cards" id="classes"></div>
+    <p id="class-detail"></p>
+    <button data-go="menu">Voltar</button>
+  </section>
+
+  <section class="screen side" data-screen="locker">
+    <h2>Armário</h2>
+    <p>Ainda não há itens.</p>
+    <button data-go="menu">Voltar</button>
+  </section>
+
+  <section class="screen side" data-screen="settings">
+    <h2>Configurações</h2>
+    <div class="row" role="tablist">
+      <button role="tab" data-tab="graphics" aria-selected="true">Gráficos</button>
+      <button role="tab" data-tab="audio" aria-selected="false">Áudio</button>
+      <button role="tab" data-tab="controls" aria-selected="false">Controles</button>
+    </div>
+    <div data-panel="graphics"><label>Qualidade
+      <select data-setting="quality"><option value="low">Baixa</option><option value="medium">Média</option><option value="high">Alta</option></select>
+    </label></div>
+    <div data-panel="audio" hidden><label>Volume <input type="range" data-setting="volume" min="0" max="1" step="0.1"></label></div>
+    <div data-panel="controls" hidden>
+      <label>Sensibilidade <input type="range" data-setting="sensitivity" min="0.4" max="2" step="0.1"></label>
+      <label>Tamanho dos controles <input type="range" data-setting="controlSize" min="0.8" max="1.3" step="0.1"></label>
+    </div>
+    <button data-go="back">Voltar</button>
+  </section>
+
+  <section class="screen side" data-screen="credits">
+    <h2>Créditos</h2>
+    <p>Arena 1v1, projeto de Miguel-V-M-dev.</p>
+    <p>Motor 3D: Three.js (licença MIT).</p>
+    <p>Fontes: Chakra Petch e Saira Stencil One (SIL OFL).</p>
+    <button data-go="menu">Voltar</button>
+  </section>
+
+  <section class="screen side" data-screen="exit">
+    <h2>Até a próxima</h2>
+    <p>Para sair, feche esta aba ou o aplicativo.</p>
+    <button data-go="menu">Voltar</button>
+  </section>
+
+  <section class="screen hud" data-screen="game">
+    <button class="ctl pause" data-go="pause" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><kbd>Esc</kbd></button>
+    <div class="plate me"><svg id="hud-icon" viewBox="0 0 24 24" aria-hidden="true"><path d=""/></svg><b id="hud-class"></b><div class="bar"><i id="hud-life"></i></div><small id="hud-life-text"></small></div>
+    <div class="plate clock"><b id="hud-time">00:00</b><small id="hud-mode"></small><small id="hud-net"></small></div>
+    <div class="plate foe"><b id="hud-foe"></b><div class="bar"><i id="hud-foe-life"></i></div><small><span id="hud-arrow" hidden>▲</span><span id="hud-foe-info"></span></small></div>
+    <div id="streak" hidden><i></i></div>
+    <span class="crosshair" aria-hidden="true"></span>
+    <div id="joystick" aria-label="Joystick de movimento"><span></span></div>
+    <button class="ctl dash" data-action="dash" aria-label="Dash (esquiva)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l6 6-6 6M13 6l6 6-6 6"/></svg><kbd>Shift</kbd></button>
+    <button class="ctl ability" data-action="ability" aria-label="Habilidade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg><kbd>E</kbd></button>
+    <button class="ctl ultimate" data-action="ultimate" aria-label="Ultimate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><kbd>Q</kbd></button>
+    <button class="ctl attack" data-action="attack" aria-label="Ataque básico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-4M6 14l4 4M9 15L20 4v4l-9 9"/></svg><kbd>Mouse ou F</kbd></button>
+    <button class="ctl info" data-action="info" aria-label="Informações do personagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 15-5 16 0"/></svg><kbd>I</kbd></button>
+    <aside id="info" hidden><h2></h2><p id="info-powers"></p></aside>
+    <p id="notice" role="status"></p>
+    <p class="touch-hint">Mova à esquerda, olhe à direita</p>
+    <p class="mouse-hint">Clique para travar o mouse. WASD move, Esc pausa</p>
+  </section>
+
+  <section class="screen side" data-screen="pause">
+    <h2 id="pause-title">Pausa</h2>
+    <button class="primary" data-go="game">Voltar ao jogo</button>
+    <button data-go="settings">Configurações</button>
+    <button id="restart" data-go="restart">Reiniciar partida</button>
+    <button data-go="menu">Sair da partida</button>
+  </section>
+
+  <div id="rotate">Gire o celular para a horizontal</div>
+  <noscript>Ative o JavaScript para jogar.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
